@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SKILL.state Default Domain Schema",
+  "type": "object",
+  "required": ["goal_status"],
+  "additionalProperties": true,
+  "properties": {
+    "goal": { "type": "string", "maxLength": 1000 },
+    "goal_status": {
+      "type": "string",
+      "enum": ["in_progress", "done", "blocked", "aborted"]
+    },
+    "strict_goal_gate": { "type": "boolean" },
+    "phase": { "type": "string", "maxLength": 120 },
+    "facts": { "type": "object" },
+    "hypotheses": { "type": "array", "maxItems": 32 },
+    "completed_steps": { "type": "array", "maxItems": 64 },
+    "pending_actions": { "type": "array", "maxItems": 32 },
+    "touched_files": { "type": "array", "maxItems": 64 },
+    "blockers": { "type": "array", "maxItems": 16 }
+  }
+}

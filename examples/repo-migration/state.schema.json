@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Repository Migration State",
+  "type": "object",
+  "required": ["goal", "goal_status", "phase"],
+  "additionalProperties": false,
+  "properties": {
+    "goal": { "type": "string", "maxLength": 400 },
+    "goal_status": {
+      "type": "string",
+      "enum": ["in_progress", "done", "blocked", "aborted"]
+    },
+    "strict_goal_gate": { "type": "boolean" },
+    "phase": {
+      "type": "string",
+      "enum": ["discover", "migrate", "verify", "complete"]
+    },
+    "remaining_files": {
+      "type": "array",
+      "maxItems": 200,
+      "items": { "type": "string", "maxLength": 260 }
+    },
+    "migrated_files": {
+      "type": "array",
+      "maxItems": 200,
+      "items": { "type": "string", "maxLength": 260 }
+    },
+    "tests_passed": { "type": "boolean" },
+    "facts": { "type": "object" },
+    "blockers": {
+      "type": "array",
+      "maxItems": 20,
+      "items": { "type": "string", "maxLength": 240 }
+    }
+  }
+}
